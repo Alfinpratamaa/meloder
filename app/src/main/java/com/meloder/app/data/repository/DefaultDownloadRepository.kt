@@ -141,12 +141,12 @@ class DefaultDownloadRepository(
         enqueuedIds
     }
 
-    override suspend fun pause(downloadId: String) = withContext(Dispatchers.IO) {
+    override suspend fun pause(downloadId: String): Unit = withContext(Dispatchers.IO) {
         dao.updateStatusIfNotCompleted(downloadId, DownloadStatus.PAUSED.name)
         activeProcessRegistry.cancel(downloadId)
     }
 
-    override suspend fun cancel(downloadId: String) = withContext(Dispatchers.IO) {
+    override suspend fun cancel(downloadId: String): Unit = withContext(Dispatchers.IO) {
         dao.updateStatusIfNotCompleted(downloadId, DownloadStatus.CANCELED.name)
         activeProcessRegistry.cancel(downloadId)
     }

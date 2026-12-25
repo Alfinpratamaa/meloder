@@ -222,15 +222,15 @@ class TikTokExtractor(
             val musicUrl = musicObj?.get("playUrl").asStringOrNull()?.takeIf { it.isNotBlank() }
             val musicDuration = musicObj?.get("duration").asLongOrNull()
             if (musicUrl != null) {
-                val musicTitle = musicObj["title"].asStringOrNull()?.takeIf { it.isNotBlank() }
+                val musicTitle = musicObj?.get("title").asStringOrNull()?.takeIf { it.isNotBlank() }
                     ?: "Original sound"
                 items += MediaItem(
                     id = "${id}_audio",
                     index = items.size,
                     mediaType = MediaType.AUDIO,
                     title = musicTitle,
-                    thumbnailUrl = musicObj["coverLarge"].asStringOrNull()
-                        ?: musicObj["coverMedium"].asStringOrNull(),
+                    thumbnailUrl = musicObj?.get("coverLarge").asStringOrNull()
+                        ?: musicObj?.get("coverMedium").asStringOrNull(),
                     durationSeconds = musicDuration,
                     directMediaUrl = musicUrl,
                     requestHeaders = headers,
