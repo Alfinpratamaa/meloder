@@ -1,0 +1,23 @@
+# Gradle & build outputs
+.gradle/
+build/
+app/build/
+captures/
+.cxx/
+
+# Local environment & secrets
+local.properties
+*.jks
+*.keystore
+release-assets/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+*.swp
+*~
+.DS_Store
+
+# Never ignore the Gradle wrapper jar
+!gradle/wrapper/gradle-wrapper.jar
